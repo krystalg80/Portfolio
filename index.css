@@ -3458,3 +3458,24 @@ header, section, footer {
     object-fit: cover;
   }
 }
+
+@media (max-width: 767px) {
+  #carousel-education .edu-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.u-section-1 .hero-subtitle {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #C5DDD3;
+}
+
+@media (max-width: 767px) {
+  .u-section-1 .hero-subtitle {
+    font-size: 0.85rem;
+  }
+}
