@@ -3163,9 +3163,14 @@ html {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
+  height: 100lvh !important;
   background: #0f0f0f !important;
+  /* iOS Safari draws page content under its translucent toolbar; extend the fill past the edges */
+  box-shadow: 0 0 0 100vmax #0f0f0f;
   z-index: 2147483647 !important;
   display: flex !important;
   flex-direction: column;
@@ -3376,6 +3381,11 @@ header, section, footer {
   z-index: 2;
 }
 
+/* Header (and its off-canvas mobile menu) must sit above the sections */
+header {
+  z-index: 1000;
+}
+
 /* Keep the animated badge from showing through the flipped card in iOS Safari */
 .project-badge {
   -webkit-backface-visibility: hidden;
@@ -3459,12 +3469,6 @@ header, section, footer {
   }
 }
 
-@media (max-width: 767px) {
-  #carousel-education .edu-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 .u-section-1 .hero-subtitle {
   display: block;
   margin-top: 8px;
@@ -3479,3 +3483,163 @@ header, section, footer {
     font-size: 0.85rem;
   }
 }
+
+
+/* ── Skills: extra tools line ────────────────────────────── */
+.skills-also {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.7;
+  margin: 14px auto 0;
+  max-width: 760px;
+}
+.skills-also:first-of-type { margin-top: 32px; }
+.skills-also strong { color: #2d3748; }
+
+/* ── Experience: collapsed bullets ───────────────────────── */
+.tl-list .tl-more { display: none; }
+.timeline-card.expanded .tl-list .tl-more { display: list-item; }
+.tl-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  color: #5C8A6F;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tl-toggle:hover { color: #2d3748; }
+
+/* ── Education: compact list ─────────────────────────────── */
+.edu-list {
+  text-align: left;
+  border-top: 1px solid #e2ece7;
+}
+.edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 4px;
+  border-bottom: 1px solid #e2ece7;
+}
+.edu-degree {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 2px;
+}
+.edu-school {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5C8A6F;
+  margin: 0 0 6px;
+}
+.edu-detail {
+  font-size: 0.88rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+.edu-date {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7A9E87;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .edu-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .edu-date { order: -1; }
+}
+
+/* ── Hero: resume button ─────────────────────────────────── */
+.u-section-1 .hero-resume-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 34px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 50px;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.u-section-1 .hero-resume-btn:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #ffffff;
+}
+
+/* ── Contact: resume card + full-width location ──────────── */
+.contact-links .contact-location { grid-column: 1 / -1; }
+
+/* ── Mobile menu (replaces Nicepage off-canvas) ──────────── */
+.u-nav-container-collapse { display: none !important; }
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: 2147483000;
+  background: #1a2e22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.mobile-nav.open {
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.mobile-nav li { margin: 10px 0; }
+.mobile-nav a {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 16px;
+}
+.mobile-nav a:hover,
+.mobile-nav a:focus { color: #9ABFAC; }
+.mobile-nav .mobile-nav-resume {
+  margin-top: 18px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 50px;
+  padding: 12px 28px;
+}
+.mobile-nav-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: 20px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 8px;
+}
+html.mobile-nav-locked,
+html.mobile-nav-locked body { overflow: hidden; }
